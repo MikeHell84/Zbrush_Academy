@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZBrush Academy · Malla Base para Personajes</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.0/index.css">
+<style>
+:root{
+  --bg:#0a0a0f;
+  --bg-2:#12121a;
+  --bg-3:#1a1a26;
+  --bg-4:#22222f;
+  --border:#2a2a3a;
+  --border-2:#3a3a4f;
+  --text:#e8e8f0;
+  --text-2:#a0a0b5;
+  --text-3:#6a6a80;
+  --accent:#ff6b35;
+  --accent-2:#ff8c5a;
+  --accent-glow:rgba(255,107,53,0.15);
+  --blue:#4a9eff;
+  --green:#4ade80;
+  --purple:#a78bfa;
+  --yellow:#fbbf24;
+  --red:#f87171;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  overflow-x:hidden;
+}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--bg-2)}
+::-webkit-scrollbar-thumb{background:var(--border-2);border-radius:5px}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+
+/* ===== HEADER ===== */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(10,10,15,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:14px 32px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.05rem}
+.logo-icon{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),#d94a1f);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;
+  box-shadow:0 4px 16px rgba(255,107,53,0.3);
+}
+.topbar-right{display:flex;align-items:center;gap:20px}
+.progress-chip{
+  display:flex;align-items:center;gap:10px;
+  background:var(--bg-3);border:1px solid var(--border);
+  padding:8px 14px;border-radius:20px;font-size:0.85rem;
+}
+.progress-chip strong{color:var(--accent)}
+.reset-btn{
+  background:transparent;border:1px solid var(--border);
+  color:var(--text-2);padding:8px 14px;border-radius:8px;
+  font-size:0.8rem;cursor:pointer;transition:all .2s;
+}
+.reset-btn:hover{border-color:var(--red);color:var(--red)}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:90vh;
+  display:flex;align-items:center;
+  padding:120px 32px 60px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 20% 30%,rgba(255,107,53,0.12),transparent 50%),
+    radial-gradient(circle at 80% 70%,rgba(74,158,255,0.08),transparent 50%);
+  pointer-events:none;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--border) 1px,transparent 1px),
+    linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse at center,black 30%,transparent 70%);
+  opacity:0.3;
+}
+.hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1;display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center;width:100%}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--accent-glow);border:1px solid rgba(255,107,53,0.3);
+  padding:6px 14px;border-radius:50px;font-size:0.8rem;
+  color:var(--accent-2);margin-bottom:24px;
+}
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.hero h1{
+  font-size:clamp(2.5rem,5vw,4rem);
+  font-weight:800;line-height:1.05;
+  margin-bottom:24px;letter-spacing:-0.02em;
+}
+.hero h1 .grad{
+  background:linear-gradient(135deg,var(--accent) 0%,var(--accent-2) 50%,var(--yellow) 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.hero-sub{font-size:1.15rem;color:var(--text-2);margin-bottom:36px;max-width:560px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  padding:14px 28px;border-radius:10px;font-weight:600;
+  font-size:0.95rem;cursor:pointer;border:none;
+  transition:all .25s;text-decoration:none;
+  display:inline-flex;align-items:center;gap:10px;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),#d94a1f);
+  color:white;
+  box-shadow:0 8px 24px rgba(255,107,53,0.3);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(255,107,53,0.4)}
+.btn-ghost{background:var(--bg-3);color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--accent);background:var(--bg-4)}
+
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;max-width:560px}
+.stat{padding:18px;background:var(--bg-2);border:1px solid var(--border);border-radius:12px}
+.stat-num{font-size:1.6rem;font-weight:800;color:var(--accent)}
+.stat-label{font-size:0.78rem;color:var(--text-3);text-transform:uppercase;letter-spacing:0.08em;margin-top:4px}
+
+.hero-visual{
+  position:relative;
+  aspect-ratio:1;
+  border-radius:20px;
+  overflow:hidden;
+  background:var(--bg-2);
+  border:1px solid var(--border);
+}
+.hero-visual img{width:100%;height:100%;object-fit:cover}
+.hero-visual::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 50%,rgba(255,107,53,0.15));
+  pointer-events:none;
+}
+.visual-tag{
+  position:absolute;bottom:20px;left:20px;right:20px;
+  background:rgba(10,10,15,0.85);backdrop-filter:blur(10px);
+  border:1px solid var(--border);border-radius:12px;
+  padding:14px 18px;display:flex;align-items:center;gap:12px;
+}
+.visual-tag-icon{
+  width:40px;height:40px;border-radius:10px;
+  background:var(--accent-glow);border:1px solid rgba(255,107,53,0.3);
+  display:flex;align-items:center;justify-content:center;
+}
+.visual-tag-title{font-weight:600;font-size:0.9rem}
+.visual-tag-sub{font-size:0.75rem;color:var(--text-3)}
+
+/* ===== LAYOUT ===== */
+.main-layout{
+  max-width:1400px;margin:0 auto;
+  display:grid;grid-template-columns:300px 1fr;
+  gap:40px;padding:0 32px 120px;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  position:sticky;top:90px;
+  height:fit-content;max-height:calc(100vh - 110px);
+  overflow-y:auto;
+  padding:24px;
+  background:var(--bg-2);
+  border:1px solid var(--border);
+  border-radius:16px;
+}
+.sidebar-title{
+  font-size:0.75rem;text-transform:uppercase;
+  letter-spacing:0.1em;color:var(--text-3);
+  margin-bottom:16px;font-weight:600;
+}
+.sidebar-phase{margin-bottom:24px}
+.phase-label{
+  display:flex;align-items:center;gap:8px;
+  font-size:0.7rem;text-transform:uppercase;
+  letter-spacing:0.1em;color:var(--text-3);
+  margin-bottom:10px;padding-left:4px;
+}
+.phase-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.step-nav{
+  display:flex;flex-direction:column;gap:4px;
+}
+.step-link{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 12px;border-radius:8px;
+  cursor:pointer;transition:all .2s;
+  font-size:0.88rem;color:var(--text-2);
+  border:1px solid transparent;
+}
+.step-link:hover{background:var(--bg-3);color:var(--text)}
+.step-link.active{background:var(--accent-glow);border-color:rgba(255,107,53,0.2);color:var(--accent-2)}
+.step-link.done .step-check{background:var(--green);color:var(--bg);border-color:var(--green)}
+.step-check{
+  width:22px;height:22px;border-radius:6px;
+  border:1.5px solid var(--border-2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.7rem;flex-shrink:0;
+  transition:all .2s;
+}
+.step-link.active .step-check{border-color:var(--accent);color:var(--accent)}
+.step-link.done .step-check::after{content:'✓';font-weight:700}
+.step-link.done .step-num{display:none}
+.step-num{font-size:0.75rem;color:var(--text-3);font-weight:600}
+
+/* ===== CONTENT ===== */
+.content{min-width:0}
+.step-card{
+  background:var(--bg-2);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:48px;
+  margin-bottom:32px;
+  scroll-margin-top:90px;
+  transition:border-color .3s;
+}
+.step-card.highlight{border-color:var(--accent)}
+
+.step-head{display:flex;align-items:flex-start;gap:20px;margin-bottom:32px}
+.step-badge{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:14px 16px;
+  background:linear-gradient(135deg,var(--accent),#d94a1f);
+  border-radius:14px;
+  box-shadow:0 8px 24px rgba(255,107,53,0.25);
+  flex-shrink:0;
+}
+.step-badge-num{font-size:1.4rem;font-weight:800;color:white;line-height:1}
+.step-badge-label{font-size:0.6rem;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.8);font-weight:600}
+.step-head-text{flex:1;min-width:0}
+.step-phase{
+  display:inline-block;
+  font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;
+  color:var(--accent-2);font-weight:600;margin-bottom:8px;
+}
+.step-title{font-size:1.8rem;font-weight:700;line-height:1.2;margin-bottom:10px;letter-spacing:-0.01em}
+.step-subtitle{color:var(--text-2);font-size:1rem}
+
+.step-body{color:var(--text-2);font-size:1rem}
+.step-body p{margin-bottom:16px}
+.step-body h3{
+  color:var(--text);font-size:1.2rem;font-weight:700;
+  margin:28px 0 14px;
+  display:flex;align-items:center;gap:10px;
+}
+.step-body h3::before{
+  content:'';width:4px;height:20px;
+  background:var(--accent);border-radius:2px;
+}
+.step-body h4{color:var(--text);font-size:1.05rem;font-weight:600;margin:20px 0 10px}
+.step-body ul,.step-body ol{margin:12px 0 18px 20px}
+.step-body li{margin-bottom:8px;color:var(--text-2)}
+.step-body li strong{color:var(--text)}
+.step-body a{color:var(--accent-2);text-decoration:underline;text-decoration-color:rgba(255,140,90,0.3)}
+.step-body a:hover{text-decoration-color:var(--accent-2)}
+
+/* Callouts */
+.callout{
+  border-radius:12px;padding:18px 20px;
+  margin:20px 0;display:flex;gap:14px;
+  border:1px solid;
+}
+.callout-icon{font-size:1.3rem;flex-shrink:0;line-height:1.4}
+.callout-content{flex:1;min-width:0}
+.callout-title{font-weight:700;margin-bottom:4px;font-size:0.95rem}
+.callout-text{font-size:0.9rem;line-height:1.55}
+.callout.tip{background:rgba(74,222,128,0.06);border-color:rgba(74,222,128,0.2)}
+.callout.tip .callout-title{color:var(--green)}
+.callout.warn{background:rgba(251,191,36,0.06);border-color:rgba(251,191,36,0.2)}
+.callout.warn .callout-title{color:var(--yellow)}
+.callout.danger{background:rgba(248,113,113,0.06);border-color:rgba(248,113,113,0.2)}
+.callout.danger .callout-title{color:var(--red)}
+.callout.info{background:rgba(74,158,255,0.06);border-color:rgba(74,158,255,0.2)}
+.callout.info .callout-title{color:var(--blue)}
+
+/* Code blocks */
+.code{
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:18px 20px;
+  margin:16px 0;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.85rem;
+  overflow-x:auto;
+  position:relative;
+}
+.code-lang{
+  position:absolute;top:10px;right:14px;
+  font-size:0.65rem;color:var(--text-3);
+  text-transform:uppercase;letter-spacing:0.1em;
+}
+.code .k{color:var(--accent-2)}
+.code .s{color:var(--green)}
+.code .c{color:var(--text-3);font-style:italic}
+.code .f{color:var(--blue)}
+.code .n{color:var(--yellow)}
+
+/* Tables */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:12px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:0.9rem}
+th{
+  background:var(--bg-3);padding:14px 16px;
+  text-align:left;font-weight:600;color:var(--text);
+  border-bottom:1px solid var(--border);
+  font-size:0.8rem;text-transform:uppercase;letter-spacing:0.05em;
+}
+td{padding:14px 16px;border-bottom:1px solid var(--border);color:var(--text-2)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--bg-3)}
+td strong{color:var(--text)}
+
+/* Proportion diagram */
+.proportion-diagram{
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:30px;
+  margin:24px 0;
+  display:flex;gap:30px;align-items:center;
+  flex-wrap:wrap;
+}
+.proportion-svg{flex:0 0 auto}
+.proportion-list{flex:1;min-width:240px}
+.proportion-item{
+  display:flex;gap:14px;padding:12px 0;
+  border-bottom:1px dashed var(--border);
+}
+.proportion-item:last-child{border-bottom:none}
+.proportion-num{
+  width:32px;height:32px;border-radius:8px;
+  background:var(--accent-glow);border:1px solid rgba(255,107,53,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;color:var(--accent-2);font-size:0.9rem;
+  flex-shrink:0;
+}
+.proportion-text{font-size:0.9rem;color:var(--text-2)}
+.proportion-text strong{color:var(--text);display:block;margin-bottom:2px}
+
+/* Tabs */
+.tabs{margin:24px 0}
+.tab-heads{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:20px;flex-wrap:wrap}
+.tab-head{
+  padding:10px 18px;cursor:pointer;
+  font-size:0.9rem;font-weight:500;color:var(--text-2);
+  border-bottom:2px solid transparent;
+  transition:all .2s;margin-bottom:-1px;
+}
+.tab-head:hover{color:var(--text)}
+.tab-head.active{color:var(--accent-2);border-bottom-color:var(--accent)}
+.tab-content{display:none;animation:fadeIn .3s}
+.tab-content.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* Feature grid */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:20px 0}
+.feature-card{
+  background:var(--bg-3);border:1px solid var(--border);
+  border-radius:12px;padding:20px;
+  transition:all .25s;
+}
+.feature-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.feature-icon{
+  width:42px;height:42px;border-radius:10px;
+  background:var(--accent-glow);border:1px solid rgba(255,107,53,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;margin-bottom:12px;
+}
+.feature-title{font-weight:600;font-size:0.95rem;margin-bottom:6px;color:var(--text)}
+.feature-desc{font-size:0.85rem;color:var(--text-2);line-height:1.5}
+
+/* Complete button */
+.complete-btn{
+  margin-top:32px;width:100%;
+  padding:16px;border-radius:12px;
+  background:var(--bg-3);border:1px solid var(--border);
+  color:var(--text);font-weight:600;font-size:0.95rem;
+  cursor:pointer;transition:all .25s;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.complete-btn:hover{background:var(--accent-glow);border-color:var(--accent);color:var(--accent-2)}
+.complete-btn.completed{background:rgba(74,222,128,0.1);border-color:var(--green);color:var(--green)}
+
+/* Timeline */
+.timeline{
+  position:relative;padding:20px 0 20px 32px;
+  margin:24px 0;
+}
+.timeline::before{
+  content:'';position:absolute;left:10px;top:0;bottom:0;
+  width:2px;background:var(--border);
+}
+.timeline-item{position:relative;padding-bottom:24px}
+.timeline-item::before{
+  content:'';position:absolute;left:-27px;top:6px;
+  width:14px;height:14px;border-radius:50%;
+  background:var(--bg-2);border:2px solid var(--accent);
+}
+.timeline-item:last-child{padding-bottom:0}
+.timeline-time{font-size:0.75rem;color:var(--accent-2);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px}
+.timeline-title{font-weight:600;margin-bottom:4px}
+.timeline-desc{font-size:0.88rem;color:var(--text-2)}
+
+/* Footer */
+.footer{
+  border-top:1px solid var(--border);
+  padding:60px 32px;text-align:center;
+  color:var(--text-3);font-size:0.85rem;
+}
+.footer a{color:var(--accent-2)}
+
+/* Mobile */
+@media (max-width:1024px){
+  .main-layout{grid-template-columns:1fr}
+  .sidebar{position:relative;top:0;max-height:none}
+  .hero-inner{grid-template-columns:1fr;gap:40px}
+  .hero-visual{max-width:500px;margin:0 auto}
+}
+@media (max-width:640px){
+  .topbar{padding:12px 16px}
+  .hero{padding:100px 16px 40px}
+  .main-layout{padding:0 16px 80px;gap:24px}
+  .step-card{padding:28px 22px}
+  .step-head{flex-direction:column}
+  .step-title{font-size:1.4rem}
+  .hero-stats{grid-template-columns:1fr;gap:12px}
+  .proportion-diagram{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="logo">
+    <div class="logo-icon">🗿</div>
+    <div>ZBrush Academy <span style="color:var(--text-3);font-weight:400;margin-left:6px">· Malla Base</span></div>
+  </div>
+  <div class="topbar-right">
+    <div class="progress-chip">
+      <span>Progreso:</span>
+      <strong id="progressText">0 / 12</strong>
+    </div>
+    <button class="reset-btn" onclick="resetProgress()">Reiniciar</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span class="dot"></span>Guía profesional paso a paso</div>
+      <h1>De un cubo a un <span class="grad">rostro animable</span> en ZBrush</h1>
+      <p class="hero-sub">Domina el flujo completo para crear una malla base genérica de personaje: bloqueo anatómico, escultura con Dynamesh, topología con ZRemesher y preparación para animación facial.</p>
+      <div class="hero-cta">
+        <a href="#step-1" class="btn btn-primary">Comenzar el curso →</a>
+        <a href="#overview" class="btn btn-ghost">Ver roadmap</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">12</div><div class="stat-label">Pasos</div></div>
+        <div class="stat"><div class="stat-num">3</div><div class="stat-label">Pilares</div></div>
+        <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Práctica</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img id="heroImg" src="" alt="Escultura digital de rostro en ZBrush">
+      <div class="visual-tag">
+        <div class="visual-tag-icon">🎯</div>
+        <div>
+          <div class="visual-tag-title">Método probado en producción</div>
+          <div class="visual-tag-sub">VFX · Videojuegos · Animación</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW / ROADMAP -->
+<section id="overview" style="max-width:1200px;margin:0 auto 80px;padding:0 32px">
+  <div style="text-align:center;margin-bottom:48px">
+    <div class="hero-badge" style="margin-bottom:16px"><span class="dot"></span>Roadmap del curso</div>
+    <h2 style="font-size:2.2rem;font-weight:800;margin-bottom:12px">Los 3 pilares del proceso</h2>
+    <p style="color:var(--text-2);max-width:640px;margin:0 auto">Un método holístico que integra técnica, anatomía y topología para crear mallas base funcionales.</p>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(255,107,53,0.1);border-color:rgba(255,107,53,0.3)">⚙️</div>
+      <div class="feature-title">Pilar 1 · Flujo Técnico</div>
+      <div class="feature-desc">Dominio de Dynamesh, ZRemesher, Close Holes y Project All. El esqueleto operativo del proceso.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(74,158,255,0.1);border-color:rgba(74,158,255,0.3)">🧠</div>
+      <div class="feature-title">Pilar 2 · Anatomía</div>
+      <div class="feature-desc">Proporciones (tercias y quintas), landmarks óseos y construcción a partir de formas simples.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(167,139,250,0.1);border-color:rgba(167,139,250,0.3)">🕸️</div>
+      <div class="feature-title">Pilar 3 · Topología</div>
+      <div class="feature-desc">Flujo de aristas anatómico, quad-dominancia y zonas críticas (ojos, boca, cejas) para animación.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN LAYOUT -->
+<div class="main-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-title">Contenido del curso</div>
+
+    <div class="sidebar-phase">
+      <div class="phase-label">Fase 1 · Preparación</div>
+      <div class="step-nav">
+        <div class="step-link" data-step="1" onclick="goToStep(1)"><div class="step-check"><span class="step-num">1</span></div><span>Introducción al método</span></div>
+        <div class="step-link" data-step="2" onclick="goToStep(2)"><div class="step-check"><span class="step-num">2</span></div><span>Configurar el espacio</span></div>
+        <div class="step-link" data-step="3" onclick="goToStep(3)"><div class="step-check"><span class="step-num">3</span></div><span>Referencias ortogonales</span></div>
+      </div>
+    </div>
+
+    <div class="sidebar-phase">
+      <div class="phase-label">Fase 2 · Bloqueo</div>
+      <div class="step-nav">
+        <div class="step-link" data-step="4" onclick="goToStep(4)"><div class="step-check"><span class="step-num">4</span></div><span>Primitiva y proporciones</span></div>
+        <div class="step-link" data-step="5" onclick="goToStep(5)"><div class="step-check"><span class="step-num">5</span></div><span>Anatomía facial</span></div>
+        <div class="step-link" data-step="6" onclick="goToStep(6)"><div class="step-check"><span class="step-num">6</span></div><span>Landmarks óseos</span></div>
+      </div>
+    </div>
+
+    <div class="sidebar-phase">
+      <div class="phase-label">Fase 3 · Escultura</div>
+      <div class="step-nav">
+        <div class="step-link" data-step="7" onclick="goToStep(7)"><div class="step-check"><span class="step-num">7</span></div><span>Dynamesh libre</span></div>
+        <div class="step-link" data-step="8" onclick="goToStep(8)"><div class="step-check"><span class="step-num">8</span></div><span>Detalle y formas</span></div>
+      </div>
+    </div>
+
+    <div class="sidebar-phase">
+      <div class="phase-label">Fase 4 · Topología</div>
+      <div class="step-nav">
+        <div class="step-link" data-step="9" onclick="goToStep(9)"><div class="step-check"><span class="step-num">9</span></div><span>Close Holes + Guía</span></div>
+        <div class="step-link" data-step="10" onclick="goToStep(10)"><div class="step-check"><span class="step-num">10</span></div><span>ZRemesher</span></div>
+        <div class="step-link" data-step="11" onclick="goToStep(11)"><div class="step-check"><span class="step-num">11</span></div><span>Topología facial</span></div>
+      </div>
+    </div>
+
+    <div class="sidebar-phase">
+      <div class="phase-label">Fase 5 · Final</div>
+      <div class="step-nav">
+        <div class="step-link" data-step="12" onclick="goToStep(12)"><div class="step-check"><span class="step-num">12</span></div><span>Proyección y cierre</span></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- STEP 1 -->
+    <article class="step-card" id="step-1">
+      <div class="step-head">
+        <div class="step-badge"><div class="step-badge-num">01</div><div class="step-badge-label">Paso</div></div>
+        <div class="step-head-text">
+          <div class="step-phase">Fase 1 · Preparación</div>
+          <h2 class="step-title">Introducción al método</h2>
+          <p class="step-subtitle">Entiende el flujo completo antes de tocar un solo polígono.</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>Crear una malla base genérica para personajes no es "esculpir una cabeza". Es un <strong>proceso ingenieril</strong> que combina libertad creativa con restricciones técnicas. El objetivo final es doble: una malla que sirva para <strong>escultura de parecido</strong> y otra que funcione para <strong>rigging y animación facial</strong>.</p>
+        <p>El método se apoya en tres pilares que deben ejecutarse en este orden de prioridad:</p>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-time">Prioridad 1 · Técnica</div>
+            <div class="timeline-title">Flujo Dynamesh → ZRemesher</div>
+            <div class="timeline-desc">La columna vertebral operativa. Libera la forma y luego la optimiza.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time">Prioridad 2 · Anatomía</div>
+            <div class="timeline-title">Proporciones y landmarks</div>
+            <div class="timeline-desc">El contenido que da credibilidad y verosimilitud a la forma.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time">Prioridad 3 · Topología</div>
+            <div class="timeline-title">Flujo de aristas funcional</div>
+            <div class="timeline-desc">El resultado final: quad-dominancia y zonas críticas animables.</div>
+          </div>
+        </div>
+
+        <div class="callout info">
+          <div class="callout-icon">💡</div>
+          <div class="callout-content">
+            <div class="callout-title">Mentalidad correcta</div>
+            <div class="callout-text">No pienses en "hacer una cara bonita". Piensa en "construir una estructura que soporte expresión". La belleza vendrá de la anatomía correcta, no del detalle prematuro.</div>
+          </div>
+        </div>
+
+        <h3>Flujo de trabajo resumido</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Fase</th><th>Herramienta</th><th>Objetivo</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Bloqueo</strong></td><td>Primitivas + Simetría</td><td>Establecer forma y proporción</td></tr>
+              <tr><td><strong>Escultura</strong></td><td>Dynamesh</td><td>Explorar formas sin restricción topológica</td></tr>
+              <tr><td><strong>Preparación</strong></td><td>Close Holes</td><td>Garantizar volumen cerrado</td></tr>
+              <tr><td><strong>Topología</strong></td><td>ZRemesher + Guides</td><td>Generar malla baja-poli animable</td></tr>
+              <tr><td><strong>Detalle</strong></td><td>Project All</td><td>Transferir detalle a la nueva malla</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <button class="complete-btn" onclick="toggleStep(1)">
+          <span>✓</span> Marcar como completado
+        </button>
+      </div>
+    </article>
+
+    <!-- STEP 2 -->
+    <article class="step-card" id="step-2">
+      <div class="step-head">
+        <div class="step-badge"><div class="step-badge-num">02</div><div class="step-badge-label">Paso</div></div>
+        <div class="step-head-text">
+          <div class="step-phase">Fase 1 · Preparación</div>
+          <h2 class="step-title">Configurar el espacio de trabajo</h2>
+          <p class="step-subtitle">Prepara ZBrush para un flujo profesional y eficiente.</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>Antes de esculpir, configura tu entorno. Un espacio bien organizado te ahorrará horas de fricción durante el proceso.</p>
+
+        <h3>Checklist de configuración</h3>
+        <ul>
+          <li><strong>Resolución de canvas:</strong> 4K (3840×2160) o superior para detalle fino.</li>
+          <li><strong>Polypaint activado</strong> si planeas pintar texturas directamente.</li>
+          <li><strong>Simetría X activada</strong> (barra superior) para trabajar ambos lados a la vez.</li>
+          <li><strong>Turntable desactivado</strong> durante el modelado para evitar distracciones.</li>
+          <li><strong>Timeline cerrado</strong> si no estás animando (libera recursos).</li>
+          <li><strong>Custom UI</strong> con los pinceles esenciales agrupados: Move, ClayBuildup, DamStandard, Smooth.</li>
+        </ul>
+
+        <h3>Pinceles esenciales para esta fase</h3>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <div class="feature-title">Move</div>
+            <div class="feature-desc">Mover grandes masas de geometría. Ideal para el bloqueo inicial.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🏗️</div>
+            <div class="feature-title">ClayBuildup</div>
+            <div class="feature-desc">Construir volumen rápidamente. Perfecto para formas musculares.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📏</div>
+            <div class="feature-title">DamStandard</div>
+            <div class="feature-desc">Crear surcos y arrugas. Úsalo para pliegues nasogenianos.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">💧</div>
+            <div class="feature-title">Smooth</div>
+            <div class="feature-desc">Suavizar transiciones. Mantén Shift para activarlo temporalmente.</div>
+          </div>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-icon">⚡</div>
+          <div class="callout-content">
+            <div class="callout-title">Atajo clave</div>
+            <div class="callout-text">Mantén <strong>Shift</strong> para convertir cualquier pincel en Smooth temporal. Es el atajo más usado en escultura digital.</div>
+          </div>
+        </div>
+
+        <button class="complete-btn" onclick="toggleStep(2)">
+          <span>✓</span> Marcar como completado
+        </button>
+      </div>
+    </article>
+
+    <!-- STEP 3 -->
+    <article class="step-card" id="step-3">
+      <div class="step-head">
+        <div class="step-badge"><div class="step-badge-num">03</div><div class="step-badge-label">Paso</div></div>
+        <div class="step-head-text">
+          <div class="step-phase">Fase 1 · Preparación</div>
+          <h2 class="step-title">Configurar referencias ortogonales</h2>
+          <p class="step-subtitle">Las imágenes de referencia son tu brújula anatómica.</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>Las referencias no son opcionales: son <strong>el 50% del resultado</strong>. Sin ellas, es imposible mantener proporciones correctas y coherencia entre vistas.</p>
+
+        <h3>Las 3 vistas obligatorias</h3>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon">👤</div>
+            <div class="feature-title">Frontal (Front-Back)</div>
+            <div class="feature-desc">Define anchos, distancias entre ojos, posición de nariz y boca. Regla de las quintas verticales.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">👥</div>
+            <div class="feature-title">Lateral (Left-Right)</div>
+            <div class="feature-desc">Define profundidad del cráneo, perfil nasal, proyección del mentón y nuca.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🔝</div>
+            <div class="feature-title">Superior (Top-Bottom)</div>
+            <div class="feature-desc">Define la forma del cráneo visto desde arriba y la curvatura de la bóveda.</div>
+          </div>
+        </div>
+
+        <h3>Cómo configurar los Planos de Imagen</h3>
+        <ol>
+          <li>Ve a <strong>Texture → Import</strong> y carga tu imagen de referencia.</li>
+          <li>Activa <strong>Draw → Enable Lightbox</strong> o usa <strong>Drag & Drop</strong> al canvas.</li>
+          <li>En el menú <strong>Draw → Image Plane</strong>, activa las vistas Front, Left y Top.</li>
+          <li>Ajusta <strong>Opacity</strong> al 60-70% para ver a través de la imagen.</li>
+          <li>Ajusta <strong>Size</strong> y <strong>Position</strong> para que la imagen coincida con la escala del modelo.</li>
+        </ol>
+
+        <div class="code">
+          <span class="code-lang">Ruta en ZBrush</span>
+<span class="c">// Ruta del menú</span>
+<span class="f">Draw</span> → <span class="f">Image Plane</span> → <span class="k">Front</span> / <span class="k">Left</span> / <span class="k">Top</span>
+<span class="c">// Ajustes críticos:</span>
+<span class="n">Opacity</span>: 0.65  <span class="c">// Visible pero no dominante</span>
+<span class="n">Size</span>: 1.0      <span class="c">// Escala 1:1 con el modelo</span>
+<span class="n">Position</span>: Centrado en el origen
+        </div>
+
+        <div class="callout warn">
+          <div class="callout-icon">⚠️</div>
+          <div class="callout-content">
+            <div class="callout-title">Error común</div>
+            <div class="callout-text">Una referencia mal alineada es peor que ninguna. Verifica que la línea de los ojos, la base de la nariz y el mentón coincidan exactamente entre las vistas frontal y lateral.</div>
+          </div>
+        </div>
+
+        <button class="complete-btn" onclick="toggleStep(3)">
+          <span>✓</span> Marcar como completado
+        </button>
+      </div>
+    </article>
+
+    <!-- STEP 4 -->
+    <article class="step-card" id="step-4">
+      <div class="step-head">
+        <div class="step-badge"><div class="step-badge-num">04</div><div class="step-badge-label">Paso</div></div>
+        <div class="step-head-text">
+          <div class="step-phase">Fase 2 · Bloqueo</div>
+          <h2 class="step-title">Primitiva inicial y proporciones</h2>
+          <p class="step-subtitle">Construye la cabeza desde cero usando formas geométricas simples.</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>El bloqueo inicial es la fase más importante. Aquí defines el <strong>esqueleto geométrico</strong> sobre el que construirás todo lo demás. Un buen bloqueo hace el resto del trabajo fácil; uno malo te perseguirá hasta el final.</p>
+
+        <h3>Método constructivo</h3>
+        <p>En lugar de partir de una esfera y "sacar" formas, vamos a <strong>construir</strong> la cabeza apilando primitivas:</p>
+        <ol>
+          <li><strong>Caja del cráneo:</strong> Un cubo ligeramente redondeado que representa la bóveda craneal.</li>
+          <li><strong>Máscara facial:</strong> Un segundo cubo más pequeño que representa la cara (frente a mentón).</li>
+          <li><strong>Mandíbula:</strong> Un cilindro aplanado o cubo que forma la mandíbula inferior.</li>
+          <li><strong>Nariz:</strong> Un cilindro o cono que define la proyección nasal.</li>
+          <li><strong>Orejas:</strong> Dos esferas aplanadas a los lados.</li>
+        </ol>
+
+        <h3>Regla de las Tercias Horizontales</h3>
+        <div class="proportion-diagram">
+          <svg class="proportion-svg" width="180" height="280" viewBox="0 0 180 280">
+            <defs>
+              <linearGradient id="faceGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ff6b35" stop-opacity="0.3"/>
+                <stop offset="1" stop-color="#ff6b35" stop-opacity="0.1"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="90" cy="140" rx="70" ry="110" fill="url(#faceGrad)" stroke="#ff6b35" stroke-width="2"/>
+            <line x1="20" y1="60" x2="160" y2="60" stroke="#4a9eff" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <line x1="20" y1="130" x2="160" y2="130" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <line x1="20" y1="200" x2="160" y2="200" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="165" y="64" fill="#4a9eff" font-size="11" font-family="Inter">1/3</text>
+            <text x="165" y="134" fill="#4ade80" font-size="11" font-family="Inter">1/3</text>
+            <text x="165" y="204" fill="#a78bfa" font-size="11" font-family="Inter">1/3</text>
+            <circle cx="90" cy="60" r="3" fill="#4a9eff"/>
+            <circle cx="90" cy="130" r="3" fill="#4ade80"/>
+            <circle cx="90" cy="200" r="3" fill="#a78bfa"/>
+          </svg>
+          <div class="proportion-list">
+            <div class="proportion-item">
+              <div class="proportion-num">1</div>
+              <div class="proportion-text"><strong>Nacimiento del cabello → Cejas</strong>Tercio superior. Define la altura de la frente.</div>
+            </div>
+            <div class="proportion-item">
+              <div class="proportion-num">2</div>
+              <div class="proportion-text"><strong>Cejas → Base de la nariz</strong>Tercio medio. Contiene los ojos y la nariz.</div>
+            </div>
+            <div class="proportion-item">
+              <div class="proportion-num">3</div>
+              <div class="proportion-text"><strong>Base de la nariz → Mentón</strong>Tercio inferior. Labios y barbilla.</div>
+            </div>
+          </div>
+        </div>
+
+        <h3>Regla de las Quintas Verticales</h3>
+        <p>El ancho de la cara se divide en <strong>5 anchos de ojo</strong>:</p>
+        <ul>
+          <li><strong>Quinta 1:</strong> Oreja izquierda → borde externo ojo izquierdo</li>
+          <li><strong>Quinta 2:</strong> Ojo izquierdo (ancho completo)</li>
+          <li><strong>Quinta 3:</strong> Entre ambos ojos (= 1 ancho de ojo)</li>
+          <li><strong>Quinta 4:</strong> Ojo derecho (ancho completo)</li>
+          <li><strong>Quinta 5:</strong> Borde externo ojo derecho → oreja derecha</li>
+        </ul>
+
+        <div class="callout tip">
+          <div class="callout-icon">🎯</div>
+          <div class="callout-content">
+            <div class="callout-title">Verificación rápida</div>
+            <div class="callout-text">Si la distancia entre los ojos es mayor o menor que un ancho de ojo, tus proporciones están mal. Es el error más común en principiantes.</div>
+          </div>
+        </div>
+
+        <button class="complete-btn" onclick="toggleStep(4)">
+          <span>✓</span> Marcar como completado
+        </button>
+      </div>
+    </article>
+
+    <!-- STEP 5 -->
+    <article class="step-card" id="step-5">
+      <div class="step-head">
+        <div class="step-badge"><div class="step-badge-num">05</div><div class="step-badge-label">Paso</div></div>
+        <div class="step-head-text">
+          <div class="step-phase">Fase 2 · Bloqueo</div>
+          <h2 class="step-title">Anatomía facial aplicada</h2>
+          <p class="step-subtitle">Entiende qué hay debajo de la piel para esculpir con credibilidad.</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>No necesitas ser médico, pero sí entender las <strong>estructuras que definen la forma del rostro</strong>. La anatomía no es un añadido: es el contenido que da vida a la geometría.</p>
+
+        <h3>Los 5 landmarks críticos</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Landmark</th><th>Qué es</th><th>Dónde se ve</th><th>Cómo esculpirlo</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Glabella</strong></td>
+                <td>Elevación ósea entre las cejas</td>
+                <td>Centro de la frente, sobre la nariz</td>
+                <td>Plano liso y prominente. Conecta frente con nariz.</td>
+              </tr>
+              <tr>
+                <td><strong>Nasion</strong></td>
+                <td>Punto donde la nariz encuentra la frente</td>
+                <td>Depresión en el puente nasal superior</td>
+                <td>Marca el inicio del tercer tercio horizontal.</td>
+              </tr>
+              <tr>
+                <td><strong>Arco cigomático</strong></td>
+                <td>Hueso del pómulo</td>
+                <td>Lateral del rostro, bajo los ojos</td>
+                <td>Curva que define el volumen de las mejillas.</td>
+              </tr>
+              <tr>
+                <td><strong>Surco nasolabial</strong></td>
+                <td>Pliegue de la nariz a la boca</td>
+                <td>Diagonal desde ala nasal a comisura</td>
+                <td>Usa DamStandard para marcar el surco.</td>
+              </tr>
+              <tr>
+                <td><strong>Mentón (Gnathion)</strong></td>
+                <td>Punto más bajo del mentón</td>
+                <td>Centro inferior del rostro</td>
+                <td>Define el límite del tercer tercio.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Orden de construcción recomendado</h3>
+        <ol>
+          <li><strong>Cráneo primero:</strong> Define la bóveda y la forma general de la cabeza.</li>
+          <li><strong>Órbitas oculares:</strong> Cavidades donde irán los ojos. Profundidad crítica.</li>
+          <li><strong>Nariz:</strong> Desde el nasion hasta la base. Define proyección y ancho.</li>
+          <li><strong>Maxilar y mandíbula:</strong> Estructura ósea que soporta dientes y labios.</li>
+          <li><strong>Pómulos:</strong> Arco cigomático que da carácter al medio del rostro.</li>
+          <li><strong>Orejas:</strong> Alineadas entre cejas y base de la nariz (regla general).</li>
+        </ol>
+
+        <div class="callout info">
+          <div class="callout-icon">📚</div>
+          <div class="callout-content">
+            <div class="callout-title">Recurso recomendado</div>
+            <div class="callout-text"><em>"Heads, Features and Faces"</em> de George Bridgman. El libro clásico que enseña a construir el rostro con formas simples. Perfectamente alineado con el flujo de ZBrush.</div>
+          </div>
+        </div>
+
+        <button class="complete-btn" onclick="toggleStep(5)">
+          <span>✓</span> Marcar como completado
+        </button>
+      </div>
+    </article>
+
+    <!-- STEP 6 -->
+    <article class="step-card" id="step-6">
+      <div class="step-head">
+        <div class="step-badge"><div class="step-badge-num">06</div><div class="step-badge-label">Paso</div></div>
+        <div class="step-head-text">
+          <div class="step-phase">Fase 2 · Bloqueo</div>
+          <h2 class="step-title">Landmarks óseos en la práctica</h2>
+          <p class="step-subtitle">Traduce la teoría anatómica a formas esculpibles en ZBrush.</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>Ahora que conoces los landmarks, vamos a <strong>esculpirlos activamente</strong>. Cada punto de referencia se traduce en una acción concreta con pinceles específicos.</p>
+
+        <h3>Guía de esculpido por landmark</h3>
+        <div class="tabs">
+          <div class="tab-heads">
+            <div class="tab-head active" onclick="switchTab(this,'tab-glabella')">Glabella</div>
+            <div class="tab-head" onclick="switchTab(this,'tab-nasion')">Nasion</div>
+            <div class="tab-head" onclick="switchTab(this,'tab-zigom')">Cigomático</div>
+            <div class="tab-head" onclick="switchTab(this,'tab-naso')">Nasolabial</div>
+          </div>
+
+          <div class="tab-content active" id="tab-glabella">
+            <h4>Glabella · El puente entre frente y nariz</h4>
+            <p>La glabella es una <strong>elevación ósea lisa</strong> que marca el inicio de la nariz. No es un hundimiento, es una protuberancia sutil.</p>
+            <ul>
+              <li><strong>Pincel:</strong> ClayBuildup para construir el volumen.</li>
+              <li><strong>Intensidad:</strong> Baja (0.3-0.5) para sutileza.</li>
+              <li><strong>Referencia:</strong> Tócate la frente entre las cejas. Siente el hueso.</li>
+              <li><strong>Error común:</strong> Hacerla demasiado prominente o demasiado hundida.</li>
+            </ul>
+            <div class="callout tip">
+              <div class="callout-icon">✓</div>
+              <div class="callout-content">
+                <div class="callout-title">Verificación</div>
+                <div class="callout-text">En vista lateral, la glabella debe ser el punto más adelantado de la frente antes de la curva nasal.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-content" id="tab-nasion">
+            <h4>Nasion · El inicio de la nariz</h4>
+            <p>El nasion es una <strong>depresión</strong> donde el hueso frontal encuentra los nasales. Marca el límite entre frente y nariz.</p>
+            <ul>
+              <li><strong>Pincel:</strong> Move para crear la depresión, luego Smooth para refinar.</li>
+              <li><strong>Profundidad:</strong> Sutil, no exageres. 2-3mm en escala real.</li>
+              <li><strong>Alineación:</strong> Debe coincidir con la línea de las cejas (inicio del segundo tercio).</li>
+            </ul>
+          </div>
+
+          <div class="tab-content" id="tab-zigom">
+            <h4>Arco cigomático · El pómulo</h4>
+            <p>El cigomático define el <strong>ancho y carácter</strong> del medio del rostro. Es una curva ósea que va del temporal al maxilar.</p>
+            <ul>
+              <li><strong>Pincel:</strong> ClayBuildup para volumen, Move para la curva.</li>
+              <li><strong>Forma:</strong> Curva suave, no angular. Sigue la órbita ocular.</li>
+              <li><strong>Simetría:</strong> Ambos lados deben ser idénticos (usa simetría X).</li>
+            </ul>
+          </div>
+
+          <div class="tab-content" id="tab-naso">
+            <h4>Surco nasolabial · La sonrisa</h4>
+            <p>El pliegue que va del <strong>ala nasal a la comisura</strong>. No es solo un surco superficial: tiene estructura muscular.</p>
+            <ul>
+              <li><strong>Pincel:</strong> DamStandard para el surco principal.</li>
+              <li><strong>Profundidad:</strong> Moderada. No lo hagas muy profundo en estado neutro.</li>
+              <li><strong>Ángulo:</strong> Diagonal de 45° aproximadamente.</li>
+              <li><strong>Anclaje:</strong> Conecta con la base de la nariz y la comisura labial.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout warn">
+          <div class="callout-icon">⚠️</div>
+          <div class="callout-content">
+            <div class="callout-title">No te adelantes</div>
+            <div class="callout-text">En esta fase solo defines las formas principales. No añadas poros, arrugas finas o detalle de piel. Eso viene después del ZRemesher.</div>
+          </div>
+        </div>
+
+        <button class="complete-btn" onclick="toggleStep(6)">
+          <span>✓</span> Marcar como completado
+        </button>
+      </div>
+    </article>
+
+    <!-- STEP 7 -->
+    <article class="step-card" id="step-7">
+      <div class="step-head">
+        <div class="step-badge"><div class="step-badge-num">07</div><div class="step-badge-label">Paso</div></div>
+        <div class="step-head-text">
+          <div class="step-phase">Fase 3 · Escultura</div>
+          <h2 class="step-title">Dynamesh: escultura libre</h2>
+          <p class="step-subtitle">Libérate de la topología y explora formas orgánicas sin restricciones.</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p><strong>Dynamesh</strong> es la herramienta que convierte tu malla en una red de polígonos uniformes. Su poder radica en que <strong>elimina toda dependencia de la topología previa</strong>, permitiéndote inflar, alargar y reconfigurar la forma sin preocuparte por aristas o divisiones.</p>
+
+        <h3>Cómo activar Dynamesh</h3>
+        <div class="code">
+          <span class="code-lang">Ruta</span>
+<span class="f">Tool</span> → <span class="f">Geometry</span> → <span class="k">Dynamesh</span>
+<span class="c">// Parámetros críticos:</span>
+<span class="n">Resolution</span>: 128-256  <span class="c">// Bloqueo inicial</span>
+<span class="n">Resolution</span>: 512       <span class="c">// Escultura media</span>
+<span class="n">Resolution</span>: 1024+     <span class="c">// Detalle fino</span>
+        </div>
+
+        <h3>Flujo de trabajo con Dynamesh</h3>
+        <ol>
+          <li><strong>Empieza con resolución baja</strong> (128). Esto te obliga a pensar en formas grandes, no en detalles.</li>
+          <li><strong>Esculpe las formas principales</strong> usando Move y ClayBuildup.</li>
+          <li><strong>Cuando la malla se deforme</strong> (polígonos estirados), ejecuta Dynamesh de nuevo.</li>
+          <li><strong>Aumenta la resolución gradualmente</strong> a medida que añades detalle.</li>
+          <li><strong>Duplica la herramienta</strong> antes de hacer cambios drásticos. Tendrás un backup.</li>
+        </ol>
+
+        <h3>Cuándo NO usar Dynamesh</h3>
+        <ul>
+          <li><strong>Mallas muy finas:</strong> Dedos, orejas delgadas. Aumenta la resolución o usa ZRemesher.</li>
+          <li><strong>Agujeros en la malla:</strong> Dynamesh puede comportarse de forma errática. Usa Close Holes primero.</li>
+          <li><strong>Topología final:</strong> Dynamesh no genera topología animable. Es solo para escultura.</li>
+        </ul>
+
+        <div class="callout danger">
+          <div class="callout-icon">🚨</div>
+          <div class="callout-content">
+            <div class="callout-title">Error crítico</div>
+            <div class="callout-text">No uses Dynamesh con resolución 1024 desde el inicio. Tu PC colapsará y perderás horas. Empieza bajo, sube gradualmente.</div>
+          </div>
+        </div>
+
+        <button class="complete-btn" onclick="toggleStep(7)">
+          <span>✓</span> Marcar como completado
+        </button>
+      </div>
+    </article>
+
+    <!-- STEP 8 -->
+    <article class="step-card" id="step-8">
+      <div class="step-head">
+        <div class="step-badge"><div class="step-badge-num">08</div><div class="step-badge-label">Paso</div></div>
+        <div class="step-head-text">
+          <div class="step-phase">Fase 3 · Escultura</div>
+          <h2 class="step-title">Detalle y formas secundarias</h2>
+          <p class="step-subtitle">Refina las formas musculares y define los rasgos faciales.</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>Con la forma general establecida, ahora es momento de <strong>refinar las transiciones</strong> y definir las formas secundarias: músculos, depresiones óseas y rasgos faciales más sutiles.</p>
+
+        <h3>Jerarquía de detalle</h3>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🏔️</div>
+            <div class="feature-title">Formas primarias</div>
+            <div class="feature-desc">Cráneo, mandíbula, pómulos. Definidas en pasos anteriores.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🌊</div>
+            <div class="feature-title">Formas secundarias</div>
+            <div class="feature-desc">Músculos masetero, temporal, orbicular. Transiciones suaves.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">✨</div>
+            <div class="feature-title">Formas terciarias</div>
+            <div class="feature-desc">Arrugas, pliegues, textura de piel. <strong>No ahora.</strong></div>
+          </div>
+        </div>
+
+        <h3>Técnicas de refinamiento</h3>
+        <ul>
+          <li><strong>Usareferences constantemente:</strong> Compara tu modelo con las vistas frontal y lateral cada 5 minutos.</li>
+          <li><strong>Trabaja por regiones:</strong> Termina una zona (ej: ojos) antes de pasar a la siguiente (nariz).</li>
+          <li><strong>Mantén la simetría:</strong> Activa simetría X para ambos lados idénticos.</li>
+          <li><strong>Alterna vistas:</strong> Cada 10 minutos, rota el modelo 90° para ver desde ángulos nuevos.</li>
+        </ul>
+
+        <div class="callout tip">
+          <div class="callout-icon">💡</div>
+          <div class="callout-content">
+            <div class="callout-title">Backup estratégico</div>
+            <div class="callout-text">Antes de ejecutar ZRemesher, <strong>duplica la herramienta Dynamesh</strong>. Esta copia preservará todo el detalle de la escultura para proyectarlo después.</div>
+          </div>
+        </div>
+
+        <button class="complete-btn" onclick="toggleStep(8)">
+          <span>✓</span> Marcar como completado
+        </button>
+      </div>
+    </article>
+
+    <!-- STEP 9 -->
+    <article class="step-card" id="step-9">
+      <div class="step-head">
+        <div class="step-badge"><div class="step-badge-num">09</div><div class="step-badge-label">Paso</div></div>
+        <div class="step-head-text">
+          <div class="step-phase">Fase 4 · Topología</div>
+          <h2 class="step-title">Close Holes y ZRemesher Guides</h2>
+          <p class="step-subtitle">Prepara la malla para un remezclado limpio y controlado.</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>Antes de ejecutar ZRemesher, necesitas <strong>preparar la malla</strong>. Este paso es crítico: una preparación deficiente resultará en topología caótica o artefactos.</p>
+
+        <h3>Paso 1: Close Holes</h3>
+        <p>La herramienta <strong>Close Holes</strong> cierra automáticamente pequeños agujeros en la malla. Esto es esencial porque ZRemesher asume que está trabajando sobre una <strong>superficie continua y cerrada</strong>.</p>
+        <div class="code">
+          <span class="code-lang">Ruta</span>
+<span class="f">Tool</span> → <span class="f">Geometry</span> → <span class="f">CTrip</span> → <span class="k">Close Holes</span>
+<span class="c">// Alternativa rápida:</span>
+<span class="f">Tool</span> → <span class="f">Geometry</span> → <span class="f">Edge Loop</span> → <span class="k">Close All Holes</span>
+        </div>
+
+        <div class="callout warn">
+          <div class="callout-icon">⚠️</div>
+          <div class="callout-content">
+            <div class="callout-title">Zonas problemáticas</div>
+            <div class="callout-text">Revisa especialmente la boca, fosas nasales y oídos. Son las áreas donde más agujeros aparecen después de Dynamesh.</div>
+          </div>
+        </div>
+
+        <h3>Paso 2: ZRemesher Guides</h3>
+        <p>Las <strong>guías de ZRemesher</strong> son líneas que pintas sobre la malla para <strong>dirigir el flujo de aristas</strong>. Es como dibujar el "esqueleto" de la topología que quieres obtener.</p>
+
+        <h4>Cómo usar el pincel Guide Curves</h4>
+        <ol>
+          <li>Activa el pincel <strong>ZRemesher Guide Curves</strong> (en la paleta de pinceles).</li>
+          <li>Pinta líneas sobre las áreas clave:</li>
+          <ul>
+            <li><strong>Contorno de ojos:</strong> Un bucle completo alrededor de cada órbita.</li>
+            <li><strong>Contorno de boca:</strong> Un bucle alrededor de los labios.</li>
+            <li><strong>Cejas:</strong> Líneas siguiendo la forma de las cejas.</li>
+            <li><strong>Nasolabiales:</strong> Líneas diagonales desde nariz a comisura.</li>
+          </ul>
+          <li>Ajusta el <strong>radio del pincel</strong> para controlar la influencia de cada línea.</li>
+          <li>Activa <strong>Adapt</strong> en el panel de ZRemesher para que las guías tengan prioridad.</li>
+        </ol>
+
+        <div class="callout info">
+          <div class="callout-icon">🎯</div>
+          <div class="callout-content">
+            <div class="callout-title">Principio clave</div>
+            <div class="callout-text">Las guías le dicen a ZRemesher: "Quiero aristas aquí". El software intentará alinear los bordes de la nueva malla con tus líneas. Es control topológico activo.</div>
+          </div>
+        </div>
+
+        <button class="complete-btn" onclick="toggleStep(9)">
+          <span>✓</span> Marcar como completado
+        </button>
+      </div>
+    </article>
+
+    <!-- STEP 10 -->
+    <article class="step-card" id="step-10">
+      <div class="step-head">
+        <div class="step-badge"><div class="step-badge-num">10</div><div class="step-badge-label">Paso</div></div>
+        <div class="step-head-text">
+          <div class="step-phase">Fase 4 · Topología</div>
+          <h2 class="step-title">Ejecutar ZRemesher</h2>
+          <p class="step-subtitle">Genera la malla baja-poligonal con topología limpia y animable.</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p><strong>ZRemesher</strong> es el motor que transforma tu malla alta-poligonal (Dynamesh) en una malla baja-poligonal con flujo de aristas optimizado. Es el paso más importante para obtener una base funcional.</p>
+
+        <h3>Configuración óptima</h3>
+        <div class="code">
+          <span class="code-lang">Parámetros</span>
+<span class="f">Tool</span> → <span class="f">Geometry</span> → <span class="k">ZRemesher</span>
+
+<span class="c">// Para rostro animable:</span>
+<span class="n">Target Polgons Count</span>: 8K-15K  <span class="c">// Rango ideal</span>
+<span class="n">Adapt</span>: 1-3                      <span class="c">// Prioridad de guías</span>
+<span class="n">Preserve Border</span>: ON             <span class="c">// Mantiene bordes definidos</span>
+<span class="n">Preserve Symmetry</span>: ON           <span class="c">// Mantiene simetría X/Y/Z</span>
+        </div>
+
+        <h3>Proceso paso a paso</h3>
+        <ol>
+          <li><strong>Verifica Close Holes:</strong> Asegúrate de que no haya agujeros.</li>
+          <li><strong>Revisa las guías:</strong> Confirma que pintaste los bucles de ojos y boca.</li>
+          <li><strong>Configura Target Polygons:</strong> Empieza con 10K para un rostro.</li>
+          <li><strong>Activa Adapt:</strong> Valor 2 es un buen punto de partida.</li>
+          <li><strong>Ejecuta ZRemesher:</strong> Clic en el botón. Espera 10-30 segundos.</li>
+          <li><strong>Inspecciona el resultado:</strong> Rota el modelo y verifica el flujo de aristas.</li>
+        </ol>
+
+        <h3>Cómo evaluar el resultado</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Criterio</th><th>Bueno</th><th>Malo</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Forma de polígonos</strong></td>
+                <td>Cuadriláteros (quads) predominantes</td>
+                <td>Triángulos o n-gons visibles</td>
+              </tr>
+              <tr>
+                <td><strong>Flujo en ojos</strong></td>
+                <td>Bucles concéntricos alrededor de órbitas</td>
+                <td>Aristas cruzando la órbita aleatoriamente</td>
+              </tr>
+              <tr>
+                <td><strong>Flujo en boca</strong></td>
+                <td>Bucles alrededor de labios, densos en comisuras</td>
+                <td>Aristas verticales cortando los labios</td>
+              </tr>
+              <tr>
+                <td><strong>Distribución</strong></td>
+                <td>Más densidad en zonas de deformación</td>
+                <td>Densidad uniforme en todo el rostro</td>
+              </tr>
+              <tr>
+                <td><strong>Simetría</strong></td>
+                <td>Ambos lados idénticos</td>
+                <td>Asimetrías visibles</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-icon">🔄</div>
+          <div class="callout-content">
+            <div class="callout-title">Iteración</div>
+            <div class="callout-text">Si el resultado no es bueno, ajusta las guías y vuelve a ejecutar ZRemesher. Es un proceso iterativo. No esperes perfección en el primer intento.</div>
+          </div>
+        </div>
+
+        <button class="complete-btn" onclick="toggleStep(10)">
+          <span>✓</span> Marcar como completado
+        </button>
+      </div>
+    </article>
+
+    <!-- STEP 11 -->
+    <article class="step-card" id="step-11">
+      <div class="step-head">
+        <div class="step-badge"><div class="step-badge-num">11</div><div class="step-badge-label">Paso</div></div>
+        <div class="step-head-text">
+          <div class="step-phase">Fase 4 · Topología</div>
+          <h2 class="step-title">Topología facial crítica</h2>
+          <p class="step-subtitle">Verifica y ajusta las zonas de alta deformación: ojos, boca y cejas.</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>La topología facial no es uniforme. Hay <strong>zonas críticas</strong> que requieren especial atención porque son las áreas de mayor deformación durante la animación. Si la topología falla aquí, la animación será imposible o se verá artificial.</p>
+
+        <h3>Zona 1: Ojos y párpados</h3>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon">👁️</div>
+            <div class="feature-title">Requisito</div>
+            <div class="feature-desc">Mínimo 3 bucles concéntricos alrededor de cada órbita ocular.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <div class="feature-title">Propósito</div>
+            <div class="feature-desc">Permitir parpadeo natural sin distorsión del globo ocular.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">⚠️</div>
+            <div class="feature-title">Error común</div>
+            <div class="feature-desc">Párpados que se "pegan" al ojo o pliegues anatómicamente incorrectos.</div>
+          </div>
+        </div>
+
+        <h3>Zona 2: Boca y labios</h3>
+        <ul>
+          <li><strong>Bucles alrededor de los labios:</strong> Mínimo 2 bucles concéntricos.</li>
+          <li><strong>Comisuras densas:</strong> Más polígonos en las esquinas de la boca (zona de máxima deformación).</li>
+          <li><strong>Filtrum y arco de cupido:</strong> Topología específica para capturar la forma del labio superior.</li>
+          <li><strong>Cavidad oral:</strong> Modela el interior de la boca como extrusión, no como agujero.</li>
+        </ul>
+
+        <h3>Zona 3: Cejas y frente</h3>
+        <ul>
+          <li><strong>Densidad en glabella:</strong> Suficientes quads para capturar arrugas de enojo/concentración.</li>
+          <li><strong>Flujo horizontal:</strong> Aristas que siguen la dirección de las cejas.</li>
+          <li><strong>Transición a la frente:</strong> Gradual, sin cambios bruscos de densidad.</li>
+        </ul>
+
+        <div class="callout danger">
+          <div class="callout-icon">🚨</div>
+          <div class="callout-content">
+            <div class="callout-title">Prueba de deformación</div>
+            <div class="callout-text">Antes de dar por buena la topología, prueba deformar los labios y párpados manualmente con el pincel Move. Si ves artefactos, pliegues extraños o distorsión, la topología necesita ajustes.</div>
+          </div>
+        </div>
+
+        <h3>Principios generales de topología animable</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Principio</th><th>Por qué importa</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Quad-dominancia</strong></td>
+                <td>Los quads se subdividen y deforman de forma predecible. Triángulos y n-gons causan artefactos.</td>
+              </tr>
+              <tr>
+                <td><strong>Flujo anatómico</strong></td>
+                <td>Aristas siguen los contornos musculares. Permite deformación natural.</td>
+              </tr>
+              <tr>
+                <td><strong>Densidad contextual</strong></td>
+                <td>Más polígonos donde hay deformación (ojos, boca). Menos en zonas estáticas (nuca).</td>
+              </tr>
+              <tr>
+                <td><strong>Sin polos en zonas críticas</strong></td>
+                <td>Un polo (vértice con 3+ o 5+ aristas) en un párpado arruinará el parpadeo.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <button class="complete-btn" onclick="toggleStep(11)">
+          <span>✓</span> Marcar como completado
+        </button>
+      </div>
+    </article>
+
+    <!-- STEP 12 -->
+    <article class="step-card" id="step-12">
+      <div class="step-head">
+        <div class="step-badge"><div class="step-badge-num">12</div><div class="step-badge-label">Paso</div></div>
+        <div class="step-head-text">
+          <div class="step-phase">Fase 5 · Final</div>
+          <h2 class="step-title">Proyección de detalles y cierre</h2>
+          <p class="step-subtitle">Transfiere el detalle de la escultura a la nueva topología y finaliza.</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>Este es el <strong>paso final</strong>: transferir todo el detalle de la escultura Dynamesh (alta-poli) a la nueva malla ZRemeshed (baja-poli). Así obtienes lo mejor de ambos mundos: detalle escultórico + topología funcional.</p>
+
+        <h3>Project All</h3>
+        <p>La función <strong>Project All</strong> proyecta los detalles de una herramienta a otra. Es el puente entre tu escultura y tu topología limpia.</p>
+
+        <div class="code">
+          <span class="code-lang">Proceso</span>
+<span class="c">// 1. Selecciona la herramienta ZRemeshed (destino)</span>
+<span class="c">// 2. Asegúrate de que la Dynamesh está visible (origen)</span>
+<span class="f">Tool</span> → <span class="f">Subtool</span> → <span class="k">Project All</span>
+
+<span class="c">// Parámetros críticos:</span>
+<span class="n">Smooth</span>: 0-1          <span class="c">// Suaviza la proyección</span>
+<span class="n">Max Distance</span>: 5-10   <span class="c">// Distancia máxima de proyección</span>
+<span class="n">ACc (Ambient Occlusion)</span>: OFF  <span class="c">// Para evitar artefactos</span>
+        </div>
+
+        <h3>Flujo de trabajo final</h3>
+        <ol>
+          <li><strong>Organiza los SubTools:</strong> Dynamesh (arriba, oculto) → ZRemeshed (abajo, activo).</li>
+          <li><strong>Ejecuta Project All:</strong> El detalle se transfiere automáticamente.</li>
+          <li><strong>Inspecciona el resultado:</strong> Verifica que los detalles se proyectaron correctamente.</li>
+          <li><strong>Ajusta si es necesario:</strong> Si alguna zona perdió detalle, aumenta Max Distance y repite.</li>
+          <li><strong>Refinamiento manual:</strong> Usa pinceles suaves para corregir pequeñas imperfecciones.</li>
+          <li><strong>Exporta:</strong> Tu malla base está lista para rigging o escultura de parecido.</li>
+        </ol>
+
+        <h3>¿Qué sigue después?</h3>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🎭</div>
+            <div class="feature-title">Escultura de parecido</div>
+            <div class="feature-desc">Añade detalles finos: arrugas, textura de piel, pecas. Usa la topología limpia como base.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🦴</div>
+            <div class="feature-title">Rigging facial</div>
+            <div class="feature-desc">Crea el esqueleto facial y blendshapes. La topología animable lo hará posible.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🎬</div>
+            <div class="feature-title">Animación</div>
+            <div class="feature-desc">Con el rig completo, anima expresiones faciales complejas.</div>
+          </div>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-icon">🎉</div>
+          <div class="callout-content">
+            <div class="callout-title">¡Felicidades!</div>
+            <div class="callout-text">Has completado el flujo completo. Ahora tienes una malla base genérica, anatómicamente correcta y topológicamente optimizada. Es la base perfecta para cualquier personaje.</div>
+          </div>
+        </div>
+
+        <button class="complete-btn" onclick="toggleStep(12)">
+          <span>✓</span> Marcar como completado
+        </button>
+      </div>
+    </article>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>ZBrush Academy · Guía de Malla Base para Personajes</p>
+  <p style="margin-top:8px">Basado en el flujo profesional de Dynamesh + ZRemesher + Anatomía</p>
+</footer>
+
+<script>
+// Generate hero image
+const heroImg = document.getElementById('heroImg');
+heroImg.src = 'data:image/svg+xml,' + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%">
+      <stop offset="0" stop-color="#2a1810"/>
+      <stop offset="1" stop-color="#0a0a0f"/>
+    </radialGradient>
+    <radialGradient id="face" cx="40%" cy="40%">
+      <stop offset="0" stop-color="#d4a574"/>
+      <stop offset="0.6" stop-color="#8b6f4e"/>
+      <stop offset="1" stop-color="#3d2817"/>
+    </radialGradient>
+    <filter id="soft">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <g opacity="0.3">
+    <line x1="0" y1="100" x2="600" y2="100" stroke="#ff6b35" stroke-width="0.5"/>
+    <line x1="0" y1="200" x2="600" y2="200" stroke="#ff6b35" stroke-width="0.5"/>
+    <line x1="0" y1="300" x2="600" y2="300" stroke="#ff6b35" stroke-width="0.5"/>
+    <line x1="0" y1="400" x2="600" y2="400" stroke="#ff6b35" stroke-width="0.5"/>
+    <line x1="0" y1="500" x2="600" y2="500" stroke="#ff6b35" stroke-width="0.5"/>
+    <line x1="100" y1="0" x2="100" y2="600" stroke="#ff6b35" stroke-width="0.5"/>
+    <line x1="200" y1="0" x2="200" y2="600" stroke="#ff6b35" stroke-width="0.5"/>
+    <line x1="300" y1="0" x2="300" y2="600" stroke="#ff6b35" stroke-width="0.5"/>
+    <line x1="400" y1="0" x2="400" y2="600" stroke="#ff6b35" stroke-width="0.5"/>
+    <line x1="500" y1="0" x2="500" y2="600" stroke="#ff6b35" stroke-width="0.5"/>
+  </g>
+  <ellipse cx="300" cy="320" rx="140" ry="180" fill="url(#face)" filter="url(#soft)"/>
+  <ellipse cx="250" cy="290" rx="18" ry="12" fill="#1a0f08" opacity="0.8"/>
+  <ellipse cx="350" cy="290" rx="18" ry="12" fill="#1a0f08" opacity="0.8"/>
+  <ellipse cx="300" cy="340" rx="12" ry="20" fill="#6b4a2e" opacity="0.6"/>
+  <path d="M 260 400 Q 300 420 340 400" stroke="#3d2817" stroke-width="3" fill="none" opacity="0.7"/>
+  <g opacity="0.4">
+    <circle cx="250" cy="290" r="30" fill="none" stroke="#4a9eff" stroke-width="1" stroke-dasharray="3,3"/>
+    <circle cx="350" cy="290" r="30" fill="none" stroke="#4a9eff" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="220" y1="290" x2="380" y2="290" stroke="#4a9eff" stroke-width="1" stroke-dasharray="3,3"/>
+  </g>
+  <text x="300" y="560" text-anchor="middle" fill="#ff6b35" font-family="monospace" font-size="14" opacity="0.6">ZBRUSH · BASE MESH</text>
+</svg>
+`);
+
+// Progress tracking
+let completedSteps = JSON.parse(localStorage.getItem('zbrush-progress') || '[]');
+
+function updateProgress(){
+  const total = 12;
+  const done = completedSteps.length;
+  document.getElementById('progressText').textContent = `${done} / ${total}`;
+  
+  document.querySelectorAll('.step-link').forEach(link=>{
+    const step = parseInt(link.dataset.step);
+    if(completedSteps.includes(step)){
+      link.classList.add('done');
+    } else {
+      link.classList.remove('done');
+    }
+  });
+
+  document.querySelectorAll('.complete-btn').forEach((btn,i)=>{
+    const step = i+1;
+    if(completedSteps.includes(step)){
+      btn.classList.add('completed');
+      btn.innerHTML = '<span>✓</span> Completado';
+    } else {
+      btn.classList.remove('completed');
+      btn.innerHTML = '<span>✓</span> Marcar como completado';
+    }
+  });
+}
+
+function toggleStep(step){
+  const idx = completedSteps.indexOf(step);
+  if(idx > -1){
+    completedSteps.splice(idx,1);
+  } else {
+    completedSteps.push(step);
+  }
+  localStorage.setItem('zbrush-progress', JSON.stringify(completedSteps));
+  updateProgress();
+}
+
+function resetProgress(){
+  if(confirm('¿Reiniciar todo el progreso?')){
+    completedSteps = [];
+    localStorage.setItem('zbrush-progress', '[]');
+    updateProgress();
+  }
+}
+
+function goToStep(step){
+  document.getElementById(`step-${step}`).scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// Tabs
+function switchTab(head, tabId){
+  const tabs = head.parentElement;
+  tabs.querySelectorAll('.tab-head').forEach(h=>h.classList.remove('active'));
+  head.classList.add('active');
+  
+  const container = tabs.parentElement;
+  container.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+}
+
+// Active step tracking on scroll
+const stepCards = document.querySelectorAll('.step-card');
+const stepLinks = document.querySelectorAll('.step-link');
+
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const id = entry.target.id;
+      const stepNum = id.replace('step-','');
+      stepLinks.forEach(link=>{
+        link.classList.remove('active');
+        if(link.dataset.step === stepNum){
+          link.classList.add('active');
+        }
+      });
+    }
+  });
+},{threshold:0.3,rootMargin:'-100px 0px -50% 0px'});
+
+stepCards.forEach(card=>observer.observe(card));
+
+// Init
+updateProgress();
+</script>
+</body>
+</html>
