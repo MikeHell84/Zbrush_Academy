@@ -38,6 +38,23 @@
     overflow-x: hidden;
   }
 
+
+  /* Iconos humanos - SVG stroke */
+  .card-icon svg, .technique-icon svg, .brush-item .icon svg {
+    width: 22px; height: 22px; stroke: currentColor;
+  }
+  .card-icon, .technique-icon, .brush-item .icon {
+    display:flex; align-items:center; justify-content:center;
+    color: var(--accent-light);
+  }
+  .tip-title svg { width:18px; height:18px; vertical-align:middle; margin-right:6px; }
+  .hero-cta { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin:2.2rem 0 1.5rem; }
+  .btn { padding:13px 26px; border-radius:10px; font-weight:700; font-size:0.95rem; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:all .25s; border:1px solid transparent; cursor:pointer; }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), #4f46e5); color:white; box-shadow:0 8px 20px rgba(99,102,241,0.35); }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 12px 28px rgba(99,102,241,0.45); }
+  .btn-ghost { background: var(--bg-tertiary); color: var(--text-primary); border-color: var(--border); }
+  .btn-ghost:hover { border-color: var(--accent); background: var(--bg-secondary); }
+
   /* Hero Section */
   .hero {
     min-height: 100vh;
@@ -737,6 +754,10 @@
     </div>
     <h1>ZBrush Hard Surface Techniques</h1>
     <p>Domina el modelado de superficies duras con el workflow profesional de ZBrush. Desde ZModeler hasta Live Boolean, cada técnica explicada paso a paso.</p>
+    <div class="hero-cta">
+      <a href="malla-base-personajes.html" class="btn btn-primary">Malla Base para Personajes →</a>
+      <a href="#zmodeler" class="btn btn-ghost">Explorar Hard Surface</a>
+    </div>
     <div class="hero-stats">
       <div class="stat">
         <span class="stat-number">12</span>
@@ -774,6 +795,7 @@
     <a href="#polish">Polish & Bevel</a>
     <a href="#workflow">Workflow</a>
     <a href="#tips">Tips Pro</a>
+    <a href="malla-base-personajes.html" style="background:var(--accent);color:white;border-color:var(--accent);margin-left:6px;">Malla Base →</a>
   </div>
 </nav>
 
@@ -797,19 +819,19 @@
 
     <div class="two-col">
       <div class="card">
-        <div class="card-icon">🎯</div>
+        <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg></div>
         <h3>¿Por qué ZBrush?</h3>
         <p>Aunque existen herramientas como Blender o Maya, ZBrush ofrece un workflow orgánico único para hard surface con ZModeler, Dynamesh y Live Boolean, permitiendo iteraciones rápidas sin perder calidad.</p>
       </div>
       <div class="card">
-        <div class="card-icon">⚡</div>
+        <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
         <h3>Conceptos Clave</h3>
         <p>El hard surface en ZBrush se basa en tres pilares: <strong>topología controlada</strong>, <strong>bordes definidos</strong> y <strong>detalles no destructivos</strong>. Cada técnica que veremos refuerza estos principios.</p>
       </div>
     </div>
 
     <div class="tip">
-      <div class="tip-title">💡 Consejo Inicial</div>
+      <div class="tip-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-1.3A7 7 0 0 0 12 2z"/></svg> Consejo Inicial</div>
       <p>Antes de empezar, configura tu interfaz para hard surface: activa <kbd>Transform</kbd> > <kbd>Activate Symmetry</kbd> y familiarízate con las vistas ortográficas <kbd>Shift+F</kbd> para ver la wireframe.</p>
     </div>
   </section>
@@ -845,22 +867,22 @@
             <p>Extruye polígonos hacia afuera</p>
           </div>
           <div class="brush-item">
-            <div class="icon">📥</div>
+            <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M3 17v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/></svg></div>
             <h4>Inset</h4>
             <p>Crea un borde interior</p>
           </div>
           <div class="brush-item">
-            <div class="icon">✂️</div>
+            <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88"/><path d="M14.47 14.48L20 20"/><path d="M8.12 8.12L12 12"/></svg></div>
             <h4>Bevel</h4>
             <p>Bisela aristas seleccionadas</p>
           </div>
           <div class="brush-item">
-            <div class="icon">🔁</div>
+            <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
             <h4>Bridge</h4>
             <p>Conecta dos polígonos</p>
           </div>
           <div class="brush-item">
-            <div class="icon">🎯</div>
+            <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg></div>
             <h4>Crease</h4>
             <p>Endurece aristas</p>
           </div>
@@ -903,7 +925,7 @@
         </div>
 
         <div class="tip">
-          <div class="tip-title">💡 Atajo Pro</div>
+          <div class="tip-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-1.3A7 7 0 0 0 12 2z"/></svg> Atajo Pro</div>
           <p>Activa <kbd>Auto Smooth</kbd> en las opciones de ZModeler para que las extrusiones mantengan bordes suaves automáticamente. Ajusta el ángulo en <kbd>Brush</kbd> > <kbd>Auto Smooth</kbd>.</p>
         </div>
       </div>
@@ -927,7 +949,7 @@
 
     <div class="technique">
       <div class="technique-header">
-        <div class="technique-icon">🔲</div>
+        <div class="technique-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg></div>
         <h3 class="technique-title">Panel Loop Workflow</h3>
         <span class="technique-tag">Advanced</span>
       </div>
@@ -997,7 +1019,7 @@
         </table>
 
         <div class="warning">
-          <div class="tip-title">⚠️ Importante</div>
+          <div class="tip-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> Importante</div>
           <p>Panel Loop requiere que los polígonos seleccionados formen un grupo continuo. Si hay polígonos aislados, la acción puede fallar o producir resultados inesperados.</p>
         </div>
       </div>
@@ -1013,7 +1035,7 @@
 
     <div class="technique">
       <div class="technique-header">
-        <div class="technique-icon">🌀</div>
+        <div class="technique-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.7 1 6.3 2.7"/><path d="M21 3v7h-7"/><path d="M12 8v4l3 3"/></svg></div>
         <h3 class="technique-title">Dynamesh Workflow</h3>
         <span class="technique-tag">Blocking</span>
       </div>
@@ -1087,7 +1109,7 @@
 
     <div class="technique">
       <div class="technique-header">
-        <div class="technique-icon">🔗</div>
+        <div class="technique-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
         <h3 class="technique-title">Live Boolean System</h3>
         <span class="technique-tag">Non-Destructive</span>
       </div>
@@ -1164,7 +1186,7 @@
         </div>
 
         <div class="warning">
-          <div class="tip-title">⚠️ Limitaciones</div>
+          <div class="tip-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> Limitaciones</div>
           <p>Live Boolean puede ser pesado con subtools de alta resolución. Usa <kbd>Decimation Master</kbd> antes de operaciones complejas para optimizar el rendimiento.</p>
         </div>
       </div>
@@ -1180,7 +1202,7 @@
 
     <div class="technique">
       <div class="technique-header">
-        <div class="technique-icon">🎯</div>
+        <div class="technique-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg></div>
         <h3 class="technique-title">Gizmo 3D Controls</h3>
         <span class="technique-tag">Transform</span>
       </div>
@@ -1189,12 +1211,12 @@
 
         <div class="card-grid">
           <div class="card">
-            <div class="card-icon">️</div>
+            <div class="card-icon"></div>
             <h3>Move</h3>
             <p>Arrastra los ejes X, Y, Z para mover. Mantén <kbd>Shift</kbd> para movimiento restringido al eje más cercano.</p>
           </div>
           <div class="card">
-            <div class="card-icon">🔄</div>
+            <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.78 1 6.36 2.64"/><path d="M21 3v7h-7"/><path d="M3 12a9 9 0 1 0 9 9c-2.52 0-4.78-1-6.36-2.64"/><path d="M3 21v-7h7"/></svg></div>
             <h3>Rotate</h3>
             <p>Usa los anillos de rotación. <kbd>Shift</kbd> rota en incrementos de 15°. Perfecto para alineaciones precisas.</p>
           </div>
@@ -1204,7 +1226,7 @@
             <p>Escala uniformemente o por eje. <kbd>Shift</kbd> mantiene proporciones. Ideal para ajustar tamaños de paneles.</p>
           </div>
           <div class="card">
-            <div class="card-icon">🎯</div>
+            <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg></div>
             <h3>Align</h3>
             <p>Alinea subtools a la superficie de otros. Usa <kbd>Project</kbd> para ajustar a la geometría existente.</p>
           </div>
@@ -1246,7 +1268,7 @@
 
     <div class="technique">
       <div class="technique-header">
-        <div class="technique-icon">🔊</div>
+        <div class="technique-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.08"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></div>
         <h3 class="technique-title">Surface Noise System</h3>
         <span class="technique-tag">Detail</span>
       </div>
@@ -1335,7 +1357,7 @@
 
     <div class="technique">
       <div class="technique-header">
-        <div class="technique-icon">🔩</div>
+        <div class="technique-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l1.1-1.1a1 1 0 0 0 0-1.4l-1.6-1.6a1 1 0 0 0-1.4 0z"/><path d="M4 14l6 6M4 14l8-8"/><path d="M10 14a2 2 0 1 0-4 0 2 2 0 0 0 4 0z"/></svg></div>
         <h3 class="technique-title">IMM Brush Workflow</h3>
         <span class="technique-tag">Detail</span>
       </div>
@@ -1344,12 +1366,12 @@
 
         <div class="brush-demo">
           <div class="brush-item">
-            <div class="icon">🔩</div>
+            <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l1.1-1.1a1 1 0 0 0 0-1.4l-1.6-1.6a1 1 0 0 0-1.4 0z"/><path d="M4 14l6 6M4 14l8-8"/><path d="M10 14a2 2 0 1 0-4 0 2 2 0 0 0 4 0z"/></svg></div>
             <h4>Bolts & Screws</h4>
             <p>Tornillos y pernos</p>
           </div>
           <div class="brush-item">
-            <div class="icon">🔧</div>
+            <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l.7-.7a1 1 0 0 0 0-1.4l-1.6-1.6a1 1 0 0 0-1.4 0l-.7.7z"/><path d="M4 14a2 2 0 0 0 2 2l6-6"/></svg></div>
             <h4>Mechanical</h4>
             <p>Piezas mecánicas</p>
           </div>
@@ -1359,7 +1381,7 @@
             <p>Paneles modulares</p>
           </div>
           <div class="brush-item">
-            <div class="icon">🔌</div>
+            <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M13 2H9a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1z"/><path d="M8 14a4 4 0 0 0 8 0v-3H8v3z"/><path d="M12 14v6"/></svg></div>
             <h4>Cables</h4>
             <p>Cables y tubos</p>
           </div>
@@ -1397,7 +1419,7 @@
         </div>
 
         <div class="tip">
-          <div class="tip-title">💡 Crear IMM Personalizado</div>
+          <div class="tip-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-1.3A7 7 0 0 0 12 2z"/></svg> Crear IMM Personalizado</div>
           <p>Modela tus detalles favoritos (tornillos, paneles, etc.) como subtools separados. Selecciona todos y usa <kbd>Tool</kbd> > <kbd>Sub Tool</kbd> > <kbd>Extract</kbd> > <kbd>Save as IMM</kbd> para crear tu biblioteca personalizada.</p>
         </div>
       </div>
@@ -1413,7 +1435,7 @@
 
     <div class="technique">
       <div class="technique-header">
-        <div class="technique-icon">♻️</div>
+        <div class="technique-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M7 19H4.4a2.4 2.4 0 0 1-2-1.3L.3 13.6A2.4 2.4 0 0 1 2.3 10H7"/><path d="M17 19h2.6a2.4 2.4 0 0 0 2-1.3l2.1-4.1a2.4 2.4 0 0 0-2-3.6H17"/><path d="M12 5l-3 3 3 3"/><path d="M12 19l3-3-3-3"/></svg></div>
         <h3 class="technique-title">ZRemesher Process</h3>
         <span class="technique-tag">Optimization</span>
       </div>
@@ -1452,7 +1474,7 @@
         </div>
 
         <div class="tip">
-          <div class="tip-title">💡 ZRemesher Guides</div>
+          <div class="tip-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-1.3A7 7 0 0 0 12 2z"/></svg> ZRemesher Guides</div>
           <p>Para controlar el flujo de edge loops en hard surface, usa el <strong>ZRemesher Guides Brush</strong>. Dibuja líneas donde quieres que fluyan los polígonos. Es especialmente útil en bordes y esquinas.</p>
         </div>
       </div>
@@ -1468,7 +1490,7 @@
 
     <div class="technique">
       <div class="technique-header">
-        <div class="technique-icon">✨</div>
+        <div class="technique-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 13l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/><path d="M5 13l1 1 1 1-1 1-1 1-1-1-1-1 1-1z"/></svg></div>
         <h3 class="technique-title">Polish and Bevel Brushes</h3>
         <span class="technique-tag">Refinement</span>
       </div>
@@ -1477,7 +1499,7 @@
 
         <div class="two-col">
           <div class="card">
-            <div class="card-icon">🪞</div>
+            <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 8h4"/><path d="M10 12h4"/><path d="M10 16h2"/></svg></div>
             <h3>Polish Brush</h3>
             <p style="color:var(--text-secondary);">Aplana superficies y crea bordes nítidos. Ideal para paneles metálicos y superficies reflectantes.</p>
             <ul class="feature-list" style="margin-top:1rem;">
@@ -1487,7 +1509,7 @@
             </ul>
           </div>
           <div class="card">
-            <div class="card-icon">📏</div>
+            <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M3 7l5-5 12 12-5 5z"/><path d="M8 8l4 4"/><path d="M11 11l3 3"/></svg></div>
             <h3>Bevel Brush</h3>
             <p style="color:var(--text-secondary);">Crea biselados en aristas. Controla el ancho y la suavidad del bisel para resultados profesionales.</p>
             <ul class="feature-list" style="margin-top:1rem;">
@@ -1572,7 +1594,7 @@
 
     <div class="technique">
       <div class="technique-header">
-        <div class="technique-icon">📋</div>
+        <div class="technique-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4H8"/><rect x="4" y="6" width="16" height="14" rx="2"/></svg></div>
         <h3 class="technique-title">Detalle de Cada Fase</h3>
         <span class="technique-tag">Complete</span>
       </div>
@@ -1634,7 +1656,7 @@
 
     <div class="card-grid">
       <div class="card">
-        <div class="card-icon">⌨️</div>
+        <div class="card-icon">⌨</div>
         <h3>Atajos Esenciales</h3>
         <ul class="feature-list">
           <li><kbd>Shift+F</kbd> — Toggle wireframe</li>
@@ -1649,7 +1671,7 @@
       </div>
 
       <div class="card">
-        <div class="card-icon">🎨</div>
+        <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><circle cx="12" cy="12" r="8"/><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12" r="1"/></svg></div>
         <h3>Configuración Óptima</h3>
         <ul class="feature-list">
           <li>Activa <strong>Auto Smooth</strong> en ZModeler</li>
@@ -1661,7 +1683,7 @@
       </div>
 
       <div class="card">
-        <div class="card-icon">⚡</div>
+        <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
         <h3>Optimización</h3>
         <ul class="feature-list">
           <li>Usa <strong>Decimation Master</strong> antes de booleanas complejas</li>
@@ -1673,7 +1695,7 @@
       </div>
 
       <div class="card">
-        <div class="card-icon">🎯</div>
+        <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg></div>
         <h3>Errores Comunes</h3>
         <ul class="feature-list">
           <li>No subdividir demasiado pronto</li>
@@ -1686,16 +1708,16 @@
     </div>
 
     <div class="tip" style="margin-top:3rem;">
-      <div class="tip-title">💡 Consejo Final</div>
+      <div class="tip-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-1.3A7 7 0 0 0 12 2z"/></svg> Consejo Final</div>
       <p>El hard surface en ZBrush es un balance entre <strong>control técnico</strong> y <strong>flujo creativo</strong>. No te obsesiones con la perfección en las primeras fases. Blocking rápido, iteración constante y refinamiento progresivo son la clave del éxito.</p>
     </div>
 
     <div class="card" style="margin-top:2rem; background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(129, 140, 248, 0.05));">
-      <h3 style="margin-bottom:1rem;">📊 Dificultad por Técnica</h3>
+      <h3 style="margin-bottom:1rem;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M3 3v18h18"/><path d="M7 16v-4"/><path d="M12 16v-8"/><path d="M17 16v-6"/></svg> Dificultad por Técnica</h3>
       <div class="progress-item">
         <div class="progress-label">
           <span>ZModeler Básico</span>
-          <span>⭐⭐</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
         </div>
         <div class="progress-bar">
           <div class="progress-fill" style="width: 30%;"></div>
@@ -1704,7 +1726,7 @@
       <div class="progress-item">
         <div class="progress-label">
           <span>Panel Loops</span>
-          <span>⭐⭐⭐</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
         </div>
         <div class="progress-bar">
           <div class="progress-fill" style="width: 50%;"></div>
@@ -1713,7 +1735,7 @@
       <div class="progress-item">
         <div class="progress-label">
           <span>Live Boolean</span>
-          <span>⭐⭐⭐</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
         </div>
         <div class="progress-bar">
           <div class="progress-fill" style="width: 55%;"></div>
@@ -1722,7 +1744,7 @@
       <div class="progress-item">
         <div class="progress-label">
           <span>ZRemesher + Guides</span>
-          <span>⭐⭐⭐⭐</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
         </div>
         <div class="progress-bar">
           <div class="progress-fill" style="width: 70%;"></div>
@@ -1731,7 +1753,7 @@
       <div class="progress-item">
         <div class="progress-label">
           <span>Workflow Completo</span>
-          <span>⭐⭐⭐⭐⭐</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
         </div>
         <div class="progress-bar">
           <div class="progress-fill" style="width: 90%;"></div>
