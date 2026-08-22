@@ -15,12 +15,12 @@
 ### 1 · Hard Surface Techniques (`index.html`)
 Guía completa de modelado hard surface: ZModeler, Panel Loops, Dynamesh, Live Boolean, Gizmo 3D, Surface Noise, IMM Brushes, ZRemesher y workflow profesional.
 
-![Hard Surface - Hero y navegación](docs/screenshot-index.png?raw=true)
+![Hard Surface - Hero y navegación](docs/screenshot-index-hero.png)
 
 ### 2 · Malla Base para Personajes (`malla-base-personajes.html`)
 Flujo de 12 pasos de un cubo a rostro animable: bloqueo anatómico, Dynamesh, Close Holes, ZRemesher Guides y Project All.
 
-![Malla Base - Hero y progreso](docs/screenshot-malla.png?raw=true)
+![Malla Base - Hero y progreso](docs/screenshot-malla-hero.png)
 
 ---
 
